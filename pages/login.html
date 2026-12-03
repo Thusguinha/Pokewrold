@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar ou criar conta — PokéWorld</title>
+  <meta name="description" content="Acesse sua conta de treinador no PokéWorld ou crie uma nova.">
+  <meta name="theme-color" content="#d42a2a">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/acessibilidade.js"></script>
+</head>
+<body data-page="login" data-root="../">
+  <div id="layout-header"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="section">
+      <div class="container" data-auth>
+        <div class="auth-layout">
+
+          <aside class="auth-aside" aria-labelledby="auth-aside-titulo">
+            <h2 id="auth-aside-titulo">Sua jornada começa aqui</h2>
+            <p>Com uma conta de treinador você tem uma experiência personalizada no PokéWorld.</p>
+            <ul>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Saudação personalizada em todas as páginas</li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Acesso rápido à sua coleção de favoritos</li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Formulário de contato preenchido automaticamente</li>
+            </ul>
+            <img class="auth-aside__img poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="" width="200" height="200">
+          </aside>
+
+          <div class="auth-main">
+            <h1 class="auth-title">Área do treinador</h1>
+
+            <div class="notice" role="note">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+              <p><strong>Projeto acadêmico:</strong> este login é apenas uma <strong>simulação</strong>. As contas ficam salvas somente no seu navegador (LocalStorage) e não existe um servidor de autenticação seguro. <strong>Não use uma senha real.</strong></p>
+            </div>
+
+            <div id="auth-forms">
+              <div class="tabs" role="tablist" aria-label="Acesso à conta">
+                <button type="button" class="tab" role="tab" id="tab-entrar" aria-controls="painel-entrar" aria-selected="true">Entrar</button>
+                <button type="button" class="tab" role="tab" id="tab-cadastro" aria-controls="painel-cadastro" aria-selected="false" tabindex="-1">Criar conta</button>
+              </div>
+
+              <div role="tabpanel" id="painel-entrar" aria-labelledby="tab-entrar">
+                <form id="form-entrar" class="form-grid" novalidate>
+                  <div class="error-summary" tabindex="-1" hidden></div>
+                  <p class="form-note">Campos marcados com <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">asterisco</span> são obrigatórios.</p>
+
+                  <div class="field">
+                    <label for="login-email">E-mail <span class="req-mark" aria-hidden="true">*</span></label>
+                    <input id="login-email" name="email" type="email" class="input" autocomplete="email" inputmode="email" required aria-describedby="login-email-erro" data-validar="email" placeholder="treinador@exemplo.com">
+                    <p class="field__error" id="login-email-erro" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="login-senha">Senha <span class="req-mark" aria-hidden="true">*</span></label>
+                    <div class="input-group">
+                      <input id="login-senha" name="senha" type="password" class="input" autocomplete="current-password" required aria-describedby="login-senha-erro" data-validar="senhaLogin">
+                      <button type="button" class="pw-toggle" aria-controls="login-senha" aria-pressed="false" aria-label="Mostrar senha"></button>
+                    </div>
+                    <p class="field__error" id="login-senha-erro" hidden></p>
+                  </div>
+
+                  <div class="form-actions-row">
+                    <label class="check-row"><input type="checkbox" name="lembrar" checked> Manter conectado</label>
+                    <button type="button" class="link-btn" id="esqueci-senha">Esqueci minha senha</button>
+                  </div>
+
+                  <button type="submit" class="btn btn--primary btn--lg btn--block"><span>Entrar</span></button>
+                  <p class="form-note">Ainda não tem conta? <button type="button" class="link-btn" data-ir-para="cadastro">Crie uma agora</button></p>
+                </form>
+              </div>
+
+              <div role="tabpanel" id="painel-cadastro" aria-labelledby="tab-cadastro" hidden>
+                <form id="form-cadastro" class="form-grid" novalidate>
+                  <div class="error-summary" tabindex="-1" hidden></div>
+                  <p class="form-note">Campos marcados com <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">asterisco</span> são obrigatórios.</p>
+
+                  <div class="field">
+                    <label for="cad-nome">Nome de treinador(a) <span class="muted">(opcional)</span></label>
+                    <input id="cad-nome" name="nome" type="text" class="input" autocomplete="nickname" maxlength="30" aria-describedby="cad-nome-dica cad-nome-erro" data-validar="nome">
+                    <p class="field__hint" id="cad-nome-dica">Como você quer ser chamado(a) no site.</p>
+                    <p class="field__error" id="cad-nome-erro" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="cad-email">E-mail <span class="req-mark" aria-hidden="true">*</span></label>
+                    <input id="cad-email" name="email" type="email" class="input" autocomplete="email" inputmode="email" required aria-describedby="cad-email-erro" data-validar="email" placeholder="treinador@exemplo.com">
+                    <p class="field__error" id="cad-email-erro" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="cad-senha">Senha <span class="req-mark" aria-hidden="true">*</span></label>
+                    <div class="input-group">
+                      <input id="cad-senha" name="senha" type="password" class="input" autocomplete="new-password" required aria-describedby="cad-senha-requisitos cad-senha-erro" data-validar="senha">
+                      <button type="button" class="pw-toggle" aria-controls="cad-senha" aria-pressed="false" aria-label="Mostrar senha"></button>
+                    </div>
+                    <div class="strength" id="forca-senha" data-nivel="0">
+                      <div class="strength__bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                      <p class="strength__label" aria-live="polite">Força da senha: —</p>
+                    </div>
+                    <ul class="req-list" id="cad-senha-requisitos" aria-label="Requisitos da senha">
+                      <li class="req" data-req="tamanho"><span class="req__icon" aria-hidden="true"></span>Pelo menos 8 caracteres<span class="sr-only req__estado"> — pendente</span></li>
+                      <li class="req" data-req="letra"><span class="req__icon" aria-hidden="true"></span>Pelo menos uma letra<span class="sr-only req__estado"> — pendente</span></li>
+                      <li class="req" data-req="numero"><span class="req__icon" aria-hidden="true"></span>Pelo menos um número<span class="sr-only req__estado"> — pendente</span></li>
+                    </ul>
+                    <p class="field__error" id="cad-senha-erro" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="cad-confirmar">Confirmar senha <span class="req-mark" aria-hidden="true">*</span></label>
+                    <div class="input-group">
+                      <input id="cad-confirmar" name="confirmar" type="password" class="input" autocomplete="new-password" required aria-describedby="cad-confirmar-erro" data-validar="confirmar">
+                      <button type="button" class="pw-toggle" aria-controls="cad-confirmar" aria-pressed="false" aria-label="Mostrar confirmação de senha"></button>
+                    </div>
+                    <p class="field__error" id="cad-confirmar-erro" hidden></p>
+                  </div>
+
+                  <button type="submit" class="btn btn--primary btn--lg btn--block"><span>Criar conta</span></button>
+                  <p class="form-note">Já tem uma conta? <button type="button" class="link-btn" data-ir-para="entrar">Entre aqui</button></p>
+                </form>
+              </div>
+            </div>
+
+            <div id="auth-perfil" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="layout-footer"></div>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/favoritos.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/login.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meus Favoritos — PokéWorld</title>
+  <meta name="description" content="Sua coleção pessoal de Pokémon favoritos, salva neste navegador.">
+  <meta name="theme-color" content="#d42a2a">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="preconnect" href="https://pokeapi.co">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/acessibilidade.js"></script>
+</head>
+<body data-page="favoritos" data-root="../">
+  <div id="layout-header"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Trilha de navegação">
+          <ol>
+            <li><a href="../index.html">Início</a></li>
+            <li aria-current="page">Meus Favoritos</li>
+          </ol>
+        </nav>
+        <h1 class="page-hero__title">Meus Favoritos</h1>
+        <p class="page-hero__lead">Sua coleção pessoal de Pokémon. Os favoritos ficam salvos neste navegador e continuam aqui mesmo depois de fechá-lo.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="Lista de favoritos">
+      <div class="container" data-favoritos>
+        <div class="fav-toolbar" id="fav-toolbar" hidden>
+          <p class="fav-toolbar__count" id="fav-contagem" role="status" aria-live="polite"></p>
+          <div class="fav-toolbar__controls">
+            <div class="field">
+              <label for="fav-busca">Filtrar favoritos</label>
+              <input id="fav-busca" type="search" class="input" placeholder="Nome ou número" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="fav-ordem">Ordenar por</label>
+              <div class="select-wrap">
+                <select id="fav-ordem" class="select">
+                  <option value="recentes">Adicionados recentemente</option>
+                  <option value="antigos">Adicionados primeiro</option>
+                  <option value="numero">Número da Pokédex</option>
+                  <option value="nome">Nome (A–Z)</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" id="fav-limpar" class="btn btn--ghost btn--danger-text">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              Remover todos
+            </button>
+          </div>
+        </div>
+
+        <div id="fav-resumo" class="fav-summary" hidden></div>
+        <div id="fav-estado"></div>
+        <ul class="poke-grid" id="fav-grid" aria-label="Pokémon favoritos"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="layout-footer"></div>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/favoritos.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

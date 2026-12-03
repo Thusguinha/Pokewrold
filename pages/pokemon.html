@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalhes do Pokémon — PokéWorld</title>
+  <meta name="description" content="Informações completas do Pokémon: tipos, descrição, habilidades, estatísticas, fraquezas e evoluções.">
+  <meta name="theme-color" content="#d42a2a">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="preconnect" href="https://pokeapi.co">
+  <link rel="preconnect" href="https://raw.githubusercontent.com">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/acessibilidade.js"></script>
+</head>
+<body data-page="pokemon" data-root="../">
+  <div id="layout-header"></div>
+
+  <main id="conteudo" tabindex="-1">
+
+    <div data-detalhes>
+      <div class="container">
+        <div class="loader" role="status"><span class="pokeball-spinner" aria-hidden="true"></span><p>Carregando informações do Pokémon…</p></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="layout-footer"></div>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/favoritos.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/pokemon.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokédex — PokéWorld</title>
+  <meta name="description" content="Pokédex interativa: pesquise Pokémon por nome ou número e filtre por tipo, geração e região.">
+  <meta name="theme-color" content="#d42a2a">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="preconnect" href="https://pokeapi.co">
+  <link rel="preconnect" href="https://raw.githubusercontent.com">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/acessibilidade.js"></script>
+</head>
+<body data-page="pokedex" data-root="../">
+  <div id="layout-header"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Trilha de navegação">
+          <ol>
+            <li><a href="../index.html">Início</a></li>
+            <li aria-current="page">Pokédex</li>
+          </ol>
+        </nav>
+        <h1 class="page-hero__title">Pokédex</h1>
+        <p class="page-hero__lead">Pesquise entre os 1.025 Pokémon conhecidos. Combine a busca com os filtros de tipo, geração e região para encontrar exatamente o que procura.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="titulo-filtros">
+      <div class="container" data-pokedex>
+        <form class="filters" id="pokedex-filtros" role="search" aria-labelledby="titulo-filtros">
+          <h2 id="titulo-filtros" class="sr-only">Pesquisar e filtrar Pokémon</h2>
+
+          <div class="filters__top">
+            <div class="field filters__search">
+              <label for="busca">Buscar por nome ou número</label>
+              <div class="search-field">
+                <svg class="icon search-field__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input id="busca" name="busca" type="search" class="input" placeholder="Ex.: Pikachu, Char ou 25" autocomplete="off" spellcheck="false" aria-describedby="busca-dica">
+                <button type="button" id="limpar-busca" class="search-field__clear icon-btn" aria-label="Limpar busca" hidden>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <p id="busca-dica" class="field__hint">Os resultados aparecem enquanto você digita. Atalho: pressione <kbd>/</kbd> para buscar.</p>
+            </div>
+            <button type="button" id="filtros-toggle" class="btn btn--ghost filters__toggle" aria-expanded="false" aria-controls="filtros-avancados">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+              Filtros <span class="count"></span>
+            </button>
+          </div>
+
+          <div class="filters__advanced" id="filtros-avancados">
+            <div class="field">
+              <label for="filtro-tipo">Tipo</label>
+              <div class="select-wrap">
+                <select id="filtro-tipo" name="tipo" class="select">
+                  <option value="">Todos os tipos</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="filtro-geracao">Geração</label>
+              <div class="select-wrap">
+                <select id="filtro-geracao" name="geracao" class="select">
+                  <option value="">Todas as gerações</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="filtro-regiao">Região</label>
+              <div class="select-wrap">
+                <select id="filtro-regiao" name="regiao" class="select">
+                  <option value="">Todas as regiões</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="filtro-ordem">Ordenar por</label>
+              <div class="select-wrap">
+                <select id="filtro-ordem" name="ordem" class="select">
+                  <option value="numero-asc">Número (crescente)</option>
+                  <option value="numero-desc">Número (decrescente)</option>
+                  <option value="nome-asc">Nome (A–Z)</option>
+                  <option value="nome-desc">Nome (Z–A)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="filters__footer">
+            <div id="filtros-ativos" class="chips" role="group" aria-label="Filtros ativos"></div>
+            <button type="button" id="limpar-filtros" class="btn btn--ghost btn--sm" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              Limpar tudo
+            </button>
+          </div>
+        </form>
+
+        <div class="results-bar">
+          <p id="pokedex-contagem" class="results-bar__count" role="status" aria-live="polite">Carregando a Pokédex…</p>
+          <button type="button" id="pokemon-aleatorio" class="btn btn--secondary btn--sm">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            Pokémon aleatório
+          </button>
+        </div>
+
+        <div id="pokedex-estado"></div>
+        <ul id="pokedex-grid" class="poke-grid" aria-label="Resultados da Pokédex"></ul>
+
+        <div class="load-more" id="carregar-mais-wrap" hidden>
+          <p id="pokedex-progresso" class="load-more__progress"></p>
+          <div class="progress" aria-hidden="true"><span id="pokedex-barra"></span></div>
+          <button type="button" id="carregar-mais" class="btn btn--primary btn--lg">Carregar mais Pokémon</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="layout-footer"></div>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/favoritos.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/pokedex.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato — PokéWorld</title>
+  <meta name="description" content="Fale com a equipe do PokéWorld: dúvidas, sugestões e relatos de problemas.">
+  <meta name="theme-color" content="#d42a2a">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/acessibilidade.js"></script>
+</head>
+<body data-page="contato" data-root="../">
+  <div id="layout-header"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Trilha de navegação">
+          <ol>
+            <li><a href="../index.html">Início</a></li>
+            <li aria-current="page">Contato</li>
+          </ol>
+        </nav>
+        <h1 class="page-hero__title">Fale conosco</h1>
+        <p class="page-hero__lead">Tem uma dúvida, sugestão ou encontrou algum problema? Envie uma mensagem para a equipe do PokéWorld.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container contact-layout" data-contato>
+        <div class="form-card">
+          <div id="contato-form-wrap">
+            <h2>Envie sua mensagem</h2>
+            <p class="form-note">Campos marcados com <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">asterisco</span> são obrigatórios.</p>
+
+            <div class="notice notice--info" id="rascunho-aviso" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <p>Recuperamos o rascunho que você estava escrevendo. <button type="button" class="link-btn" id="descartar-rascunho">Descartar rascunho</button></p>
+            </div>
+
+            <form id="form-contato" class="form-grid" novalidate>
+              <div class="error-summary" tabindex="-1" hidden></div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="contato-nome">Nome <span class="req-mark" aria-hidden="true">*</span></label>
+                  <input id="contato-nome" name="nome" type="text" class="input" autocomplete="name" required maxlength="80" aria-describedby="contato-nome-erro">
+                  <p class="field__error" id="contato-nome-erro" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="contato-email">E-mail <span class="req-mark" aria-hidden="true">*</span></label>
+                  <input id="contato-email" name="email" type="email" class="input" autocomplete="email" inputmode="email" required aria-describedby="contato-email-dica contato-email-erro" placeholder="nome@exemplo.com">
+                  <p class="field__hint" id="contato-email-dica">Usaremos apenas para responder sua mensagem.</p>
+                  <p class="field__error" id="contato-email-erro" hidden></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="contato-assunto">Assunto <span class="req-mark" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select id="contato-assunto" name="assunto" class="select" required aria-describedby="contato-assunto-erro">
+                    <option value="">Selecione um assunto</option>
+                    <option value="duvida">Dúvida sobre o site</option>
+                    <option value="sugestao">Sugestão de melhoria</option>
+                    <option value="erro">Reportar um erro ou dado incorreto</option>
+                    <option value="acessibilidade">Problema de acessibilidade</option>
+                    <option value="outro">Outro assunto</option>
+                  </select>
+                </div>
+                <p class="field__error" id="contato-assunto-erro" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="contato-mensagem">Mensagem <span class="req-mark" aria-hidden="true">*</span></label>
+                <textarea id="contato-mensagem" name="mensagem" class="textarea" rows="6" required aria-describedby="mensagem-contador contato-mensagem-erro" placeholder="Conte com detalhes como podemos ajudar…"></textarea>
+                <p class="char-counter" id="mensagem-contador">0/1000 caracteres · mínimo 20</p>
+                <p class="field__error" id="contato-mensagem-erro" hidden></p>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--lg">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m22 2-11 11M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                <span>Enviar mensagem</span>
+              </button>
+            </form>
+          </div>
+
+          <div id="contato-sucesso" class="success-panel" tabindex="-1" role="status" aria-labelledby="sucesso-titulo" hidden></div>
+        </div>
+
+        <aside class="contact-aside" aria-label="Outras informações de contato">
+          <div class="info-card">
+            <span class="info-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <div>
+              <h3>Tempo de resposta</h3>
+              <p>Respondemos em até 2 dias úteis.</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span>
+            <div>
+              <h3>E-mail</h3>
+              <p>contato@pokeworld.example <br><small>(endereço fictício — projeto acadêmico)</small></p>
+            </div>
+          </div>
+
+          <div class="faq">
+            <h3>Perguntas frequentes</h3>
+            <details>
+              <summary>De onde vêm os dados dos Pokémon?</summary>
+              <p>Da PokéAPI, uma API pública e gratuita mantida pela comunidade. As imagens são as artes oficiais disponibilizadas pelo mesmo projeto.</p>
+            </details>
+            <details>
+              <summary>Meus favoritos somem se eu fechar o navegador?</summary>
+              <p>Não. Eles ficam salvos no LocalStorage deste navegador. Só são apagados se você limpar os dados de navegação ou remover pelo site.</p>
+            </details>
+            <details>
+              <summary>Por que algumas descrições estão em inglês?</summary>
+              <p>A PokéAPI ainda não oferece as descrições oficiais da Pokédex em português. Por isso exibimos a versão em inglês, identificada para leitores de tela.</p>
+            </details>
+            <details>
+              <summary>Como deixo o texto maior ou ativo o modo escuro?</summary>
+              <p>Use a barra de acessibilidade no topo de qualquer página ou a página <a href="acessibilidade.html">Acessibilidade</a> para mais opções.</p>
+            </details>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="layout-footer"></div>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/favoritos.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/contato.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PokéWorld — Enciclopédia Pokémon interativa</title>
+  <meta name="description" content="PokéWorld: explore mais de mil Pokémon, consulte tipos, habilidades, estatísticas e evoluções e monte sua coleção de favoritos.">
+  <meta name="theme-color" content="#d42a2a">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="preconnect" href="https://pokeapi.co">
+  <link rel="preconnect" href="https://raw.githubusercontent.com">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script src="js/acessibilidade.js"></script>
+</head>
+<body data-page="inicio" data-root="">
+
+  <div id="layout-header"></div>
+
+  <main id="conteudo" tabindex="-1">
+
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Enciclopédia Pokémon interativa</p>
+          <h1 class="hero__title" id="hero-titulo">Explore o mundo Pokémon como um verdadeiro <span class="hero__highlight">treinador</span></h1>
+          <p class="hero__lead">Descubra mais de mil Pokémon, consulte tipos, habilidades, estatísticas e evoluções e monte sua coleção de favoritos — tudo em um só lugar.</p>
+
+          <form class="hero__search" action="pages/pokedex.html" method="get" role="search" aria-label="Busca rápida na Pokédex">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <label for="hero-busca" class="sr-only">Buscar Pokémon por nome ou número</label>
+            <input id="hero-busca" name="busca" type="search" placeholder="Ex.: Pikachu ou 25" autocomplete="off">
+            <button type="submit" class="btn btn--primary">Buscar</button>
+          </form>
+
+          <div class="hero__actions">
+            <a class="btn btn--accent btn--lg" href="pages/pokedex.html">
+              Explorar a Pokédex
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn--outline-light btn--lg" href="pages/favoritos.html">Meus favoritos</a>
+          </div>
+
+          <dl class="hero__stats">
+            <div><dt>Pokémon</dt><dd>1.025</dd></div>
+            <div><dt>Tipos</dt><dd>18</dd></div>
+            <div><dt>Gerações</dt><dd>9</dd></div>
+            <div><dt>Regiões</dt><dd>10</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__art">
+          <span class="hero__ring" aria-hidden="true"></span>
+          <img class="hero__img poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Arte oficial de Pikachu, o Pokémon mais famoso da franquia" width="420" height="420" fetchpriority="high">
+          <a class="hero__badge" href="pages/pokemon.html?id=25">
+            <small>Nº 0025 · Pokémon do momento</small>
+            <strong>Pikachu</strong>
+            <span class="type-list"><span class="type-badge" data-type="electric">Elétrico</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="destaques-titulo">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <p class="section__eyebrow">Em destaque</p>
+            <h2 class="section__title" id="destaques-titulo">Pokémon em destaque</h2>
+            <p class="section__lead">Conheça alguns dos Pokémon mais icônicos de todas as gerações. Use as setas, as bolinhas ou arraste para o lado.</p>
+          </div>
+        </div>
+        <div class="carousel" id="carrossel-destaques" role="region" aria-roledescription="carrossel" aria-labelledby="destaques-titulo">
+          <noscript><p class="state">Ative o JavaScript para ver o carrossel de destaques.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="populares-titulo">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <p class="section__eyebrow">Os queridinhos</p>
+            <h2 class="section__title" id="populares-titulo">Pokémon populares</h2>
+            <p class="section__lead">Os favoritos de treinadores do mundo todo. Toque no coração para salvar na sua coleção.</p>
+          </div>
+          <a class="btn btn--ghost" href="pages/pokedex.html">Ver Pokédex completa</a>
+        </div>
+        <ul class="poke-grid" id="populares-grid" aria-label="Pokémon populares"></ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tipos-titulo">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <p class="section__eyebrow">18 tipos</p>
+            <h2 class="section__title" id="tipos-titulo">Explore por tipo</h2>
+            <p class="section__lead">Cada tipo tem vantagens e fraquezas em batalha. Escolha um para ver todos os Pokémon dele.</p>
+          </div>
+        </div>
+        <ul class="type-grid" id="tipos-grid" aria-label="Tipos de Pokémon"></ul>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="recomendados-titulo">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <p class="section__eyebrow">Descobertas recentes</p>
+            <h2 class="section__title" id="recomendados-titulo">Recomendados de Paldea</h2>
+            <p class="section__lead">Uma seleção aleatória dos Pokémon descobertos mais recentemente, na região de Paldea (Geração IX).</p>
+          </div>
+          <button type="button" class="btn btn--secondary" id="sortear-recomendados">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            Sortear outros
+          </button>
+        </div>
+        <div id="recomendados-estado"></div>
+        <ul class="poke-grid" id="recomendados-grid" aria-label="Pokémon recomendados"></ul>
+      </div>
+    </section>
+
+    <section class="mega-band" aria-labelledby="mega-band-titulo">
+      <div class="container mega-band__inner">
+        <div class="mega-band__art" aria-hidden="true">
+          <img class="poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10034.png" alt="" width="208" height="208" loading="lazy">
+          <img class="poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10059.png" alt="" width="208" height="208" loading="lazy">
+        </div>
+        <div>
+          <p class="hero__eyebrow">Novo no PokéWorld</p>
+          <h2 id="mega-band-titulo">Mega Evoluções</h2>
+          <p>Veja todos os Pokémon que podem Mega Evoluir, das formas clássicas às de Legends: Z-A, e compare o antes e o depois: aparência, tipos, habilidade e atributos.</p>
+          <a class="btn btn--accent btn--lg" href="pages/megas.html">
+            Explorar Mega Evoluções
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="regioes-titulo">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <p class="section__eyebrow">Mapa do mundo</p>
+            <h2 class="section__title" id="regioes-titulo">Viaje pelas regiões</h2>
+            <p class="section__lead">De Kanto a Paldea: cada região tem seus próprios Pokémon, lendas e iniciais.</p>
+          </div>
+        </div>
+        <ul class="region-grid" id="regioes-grid" aria-label="Regiões do mundo Pokémon"></ul>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="curiosidades-titulo">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <p class="section__eyebrow">Você sabia?</p>
+            <h2 class="section__title" id="curiosidades-titulo">Curiosidades do universo Pokémon</h2>
+          </div>
+        </div>
+        <ul class="facts-grid">
+          <li class="fact-card">
+            <div class="fact-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <h3>18 tipos, uma estratégia</h3>
+            <p>Cada Pokémon tem um ou dois tipos entre 18 possíveis. Eles definem vantagens e fraquezas em batalha — Água vence Fogo, que vence Planta.</p>
+          </li>
+          <li class="fact-card">
+            <div class="fact-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 9v6M8.6 7.5l6.8 3M8.6 16.5l6.8-3"/></svg></div>
+            <h3>Eevee, o campeão das evoluções</h3>
+            <p>Eevee pode evoluir para oito Pokémon diferentes, dependendo de pedras evolutivas, do horário, da amizade ou do local onde sobe de nível.</p>
+          </li>
+          <li class="fact-card">
+            <div class="fact-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <h3>Shiny: raros e brilhantes</h3>
+            <p>Pokémon shiny têm cores diferentes do normal. Nos jogos mais recentes, a chance de encontrar um na natureza é de 1 em 4.096.</p>
+          </li>
+          <li class="fact-card">
+            <div class="fact-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <h3>Formas regionais</h3>
+            <p>Alguns Pokémon se adaptaram a ambientes diferentes e ganharam formas regionais, como o Vulpix de Alola, que é do tipo Gelo.</p>
+          </li>
+          <li class="fact-card">
+            <div class="fact-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>Shedinja e seu único PS</h3>
+            <p>Shedinja sempre tem apenas 1 ponto de saúde, mas sua habilidade Wonder Guard o protege de todo golpe que não seja super efetivo.</p>
+          </li>
+          <li class="fact-card">
+            <div class="fact-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2z"/></svg></div>
+            <h3>Um visitante do espaço</h3>
+            <p>Deoxys teria surgido de um vírus vindo do espaço que sofreu mutação após ser atingido por um raio laser.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-titulo">
+      <div class="container cta-band__inner">
+        <div>
+          <h2 id="cta-titulo">Pronto para montar sua coleção?</h2>
+          <p>Crie uma conta de treinador e salve seus Pokémon favoritos para consultar quando quiser.</p>
+        </div>
+        <div class="cta-band__actions">
+          <a class="btn btn--accent btn--lg" href="pages/login.html#cadastro">Criar conta</a>
+          <a class="btn btn--outline-light btn--lg" href="pages/pokedex.html">Ir para a Pokédex</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="layout-footer"></div>
+
+  <noscript>
+    <p style="padding:1rem;text-align:center;background:#fff6d1;color:#1a1d24;">O PokéWorld precisa de JavaScript para carregar os dados dos Pokémon. Ative-o nas configurações do navegador.</p>
+  </noscript>
+
+  <script src="js/api.js" defer></script>
+  <script src="js/favoritos.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/carrossel.js" defer></script>
+  <script src="js/home.js" defer></script>
+</body>
+</html>

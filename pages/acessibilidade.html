@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acessibilidade — PokéWorld</title>
+  <meta name="description" content="Personalize o PokéWorld: modo escuro, tamanho do texto, alto contraste e mais. Conheça os recursos de acessibilidade do site.">
+  <meta name="theme-color" content="#d42a2a">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/acessibilidade.js"></script>
+</head>
+<body data-page="acessibilidade" data-root="../">
+  <div id="layout-header"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Trilha de navegação">
+          <ol>
+            <li><a href="../index.html">Início</a></li>
+            <li aria-current="page">Acessibilidade</li>
+          </ol>
+        </nav>
+        <h1 class="page-hero__title">Acessibilidade</h1>
+        <p class="page-hero__lead">O PokéWorld foi feito para todos os treinadores. Ajuste a aparência do site do seu jeito e conheça os recursos que seguem as diretrizes WCAG 2.2, nível AA.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="config-titulo">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <h2 class="section__title" id="config-titulo">Personalize sua experiência</h2>
+            <p class="section__lead">As preferências são salvas automaticamente neste navegador e valem para todas as páginas.</p>
+          </div>
+          <button type="button" class="btn btn--ghost" data-a11y="reset-all">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            Restaurar padrões
+          </button>
+        </div>
+
+        <form class="settings-grid" data-a11y-form aria-labelledby="config-titulo">
+
+          <fieldset class="setting setting--wide">
+            <legend class="setting__title">Tema de cores</legend>
+            <p class="setting__desc">O modo escuro reduz o brilho da tela e pode ser mais confortável à noite. "Automático" segue a configuração do seu sistema.</p>
+            <div class="choice-group">
+              <label class="choice">
+                <input type="radio" name="tema" value="claro">
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>Claro</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="tema" value="escuro">
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>Escuro</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="tema" value="sistema">
+                <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Automático</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="setting setting--wide">
+            <h3 class="setting__title" id="fonte-titulo">Tamanho do texto</h3>
+            <p class="setting__desc" id="fonte-desc">Aumente ou diminua o texto de todo o site, de 87,5% a 150%. Também funciona com o zoom do navegador (Ctrl + / Ctrl −).</p>
+            <div class="font-control">
+              <button type="button" class="icon-btn" data-a11y="font-dec" aria-label="Diminuir o tamanho do texto">A−</button>
+              <input type="range" class="range" id="escala" name="escala" min="0" max="5" step="1" value="1" aria-labelledby="fonte-titulo" aria-describedby="fonte-desc">
+              <button type="button" class="icon-btn" data-a11y="font-inc" aria-label="Aumentar o tamanho do texto">A+</button>
+              <output class="font-control__value" for="escala" data-a11y-output="escala">100%</output>
+            </div>
+          </div>
+
+          <div class="setting setting--switch">
+            <div>
+              <label class="setting__title" for="opt-contraste">Alto contraste</label>
+              <p class="setting__desc" id="opt-contraste-desc">Cores puras (preto e branco), bordas mais fortes e sem sombras.</p>
+            </div>
+            <input type="checkbox" class="switch" role="switch" id="opt-contraste" name="contraste" aria-describedby="opt-contraste-desc">
+          </div>
+
+          <div class="setting setting--switch">
+            <div>
+              <label class="setting__title" for="opt-movimento">Reduzir animações</label>
+              <p class="setting__desc" id="opt-movimento-desc">Desliga transições, efeitos flutuantes e a rotação automática do carrossel.</p>
+            </div>
+            <input type="checkbox" class="switch" role="switch" id="opt-movimento" name="movimento" aria-describedby="opt-movimento-desc">
+          </div>
+
+          <div class="setting setting--switch">
+            <div>
+              <label class="setting__title" for="opt-links">Destacar links</label>
+              <p class="setting__desc" id="opt-links-desc">Sublinha todos os links para identificá-los sem depender da cor.</p>
+            </div>
+            <input type="checkbox" class="switch" role="switch" id="opt-links" name="links" aria-describedby="opt-links-desc">
+          </div>
+
+          <div class="setting setting--switch">
+            <div>
+              <label class="setting__title" for="opt-fonte">Fonte de alta legibilidade</label>
+              <p class="setting__desc" id="opt-fonte-desc">Usa a fonte Atkinson Hyperlegible, criada para pessoas com baixa visão, com mais espaço entre letras.</p>
+            </div>
+            <input type="checkbox" class="switch" role="switch" id="opt-fonte" name="fonteLegivel" aria-describedby="opt-fonte-desc">
+          </div>
+
+          <div class="setting">
+            <h3 class="setting__title">Pré-visualização</h3>
+            <p class="setting__desc">Veja como os cards ficam com as suas preferências.</p>
+            <div class="preview-box">
+              <div class="type-list">
+                <span class="type-badge" data-type="fire">Fogo</span>
+                <span class="type-badge" data-type="water">Água</span>
+                <span class="type-badge" data-type="electric">Elétrico</span>
+              </div>
+              <p style="margin:.75rem 0 0">Texto de exemplo com um <a href="pokedex.html">link para a Pokédex</a>.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="wcag-titulo">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <p class="section__eyebrow">WCAG 2.2 · Nível AA</p>
+            <h2 class="section__title" id="wcag-titulo">Como o PokéWorld é acessível</h2>
+            <p class="section__lead">Os principais critérios de sucesso aplicados durante o desenvolvimento.</p>
+          </div>
+        </div>
+        <ul class="wcag-list">
+          <li class="wcag-item"><span class="wcag-item__code">1.1.1</span><div><h3>Texto alternativo</h3><p>Todas as imagens informativas têm descrição; imagens decorativas são ignoradas por leitores de tela.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">1.3.1</span><div><h3>Estrutura semântica</h3><p>Títulos hierárquicos, listas, tabelas, regiões (header, nav, main, footer) e rótulos associados aos campos.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">1.4.1</span><div><h3>Não depende só de cor</h3><p>Os tipos sempre mostram o nome escrito; erros têm ícone e texto; links podem ser sublinhados.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">1.4.3</span><div><h3>Contraste mínimo</h3><p>Textos com contraste de pelo menos 4,5:1 nos temas claro e escuro.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">1.4.4</span><div><h3>Redimensionar texto</h3><p>Texto ampliável até 150% pelo site (e 200% pelo navegador) sem perda de conteúdo.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">1.4.10</span><div><h3>Reflow</h3><p>Layout responsivo que funciona a partir de 320 px de largura, sem rolagem horizontal.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">1.4.11</span><div><h3>Contraste de componentes</h3><p>Bordas de campos, botões e indicadores de foco com contraste de pelo menos 3:1.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">2.1.1</span><div><h3>Teclado</h3><p>Tudo funciona com o teclado: menu, carrossel, filtros, abas, favoritos e formulários.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">2.2.2</span><div><h3>Pausar movimento</h3><p>O carrossel tem botão de pausa e para sozinho ao receber foco ou o ponteiro do mouse.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">2.4.1</span><div><h3>Pular blocos</h3><p>Link “Pular para o conteúdo principal” é o primeiro item ao pressionar Tab.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">2.4.7</span><div><h3>Foco visível</h3><p>Contorno de foco espesso e de alto contraste em todos os elementos interativos.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">2.5.8</span><div><h3>Tamanho do alvo</h3><p>Botões e links principais com pelo menos 44 × 44 px, confortáveis para toque.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">3.1.2</span><div><h3>Idioma das partes</h3><p>Textos em inglês vindos da PokéAPI são marcados com lang="en" para a pronúncia correta.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">3.3.1</span><div><h3>Identificação de erros</h3><p>Erros descritos em texto junto ao campo e em um resumo com links para cada problema.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">3.3.2</span><div><h3>Rótulos e instruções</h3><p>Todo campo tem rótulo visível, indicação de obrigatoriedade e dicas de preenchimento.</p></div></li>
+          <li class="wcag-item"><span class="wcag-item__code">4.1.3</span><div><h3>Mensagens de status</h3><p>Resultados de busca, confirmações e erros são anunciados por leitores de tela.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="teclado-titulo">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <h2 class="section__title" id="teclado-titulo">Navegação por teclado</h2>
+            <p class="section__lead">Atalhos e teclas que funcionam em todo o site.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">Teclas e o que elas fazem no PokéWorld</caption>
+            <thead>
+              <tr><th scope="col">Tecla</th><th scope="col">Ação</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Avança / volta entre links, botões e campos.</td></tr>
+              <tr><td><kbd>Enter</kbd> ou <kbd>Espaço</kbd></td><td>Ativa o botão ou link em foco (inclui favoritar).</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>Fecha o menu no celular e diálogos de confirmação.</td></tr>
+              <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Troca o slide do carrossel (com o foco nos controles) e alterna as abas de login/cadastro.</td></tr>
+              <tr><td><kbd>/</kbd></td><td>Na Pokédex, leva o foco direto para a busca.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="notice notice--info" style="margin-top:2rem">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <p><strong>Encontrou uma barreira?</strong> Conte para nós pela página de <a href="contato.html">contato</a>, escolhendo o assunto “Problema de acessibilidade”.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="layout-footer"></div>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/favoritos.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
